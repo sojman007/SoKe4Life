@@ -338,3 +338,20 @@
     align-items: flex-start;
   }
 }
+/* Verification page */
+.verify-details {
+  margin: 0 0 var(--space-md);
+}
+
+.verify-details dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.verify-details dd {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+}
