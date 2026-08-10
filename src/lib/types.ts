@@ -76,6 +76,42 @@ export type ConfirmationResult = {
   confirmation_code?: string
 }
 
+export type AdminFamily = {
+  id: string
+  name: string
+  max_slots: number | null
+  used_slots: number
+  pending_count: number
+}
+
+export type AdminRsvp = {
+  id: string
+  invitation_id: string
+  guest_name: string
+  email: string | null
+  phone: string | null
+  party_size: number
+  guest_names: string[]
+  dietary_notes: string | null
+  status: RsvpStatus
+  confirmation_code: string | null
+  created_at: string
+  invitation_code: string
+  invited_name: string
+  family_name: string
+}
+
+export type AdminDashboard = {
+  families: AdminFamily[]
+  rsvps: AdminRsvp[]
+  settings: Record<string, unknown>
+  totals: {
+    accepted: number
+    pending: number
+    declined: number
+  }
+}
+
 type Json = Record<string, unknown>
 
 export interface Database {
@@ -143,6 +179,10 @@ export interface Database {
       upsert_setting: {
         Args: { p_key: string; p_value: string }
         Returns: { ok: boolean }
+      }
+      get_admin_dashboard: {
+        Args: Record<string, never>
+        Returns: AdminDashboard
       }
     }
   }

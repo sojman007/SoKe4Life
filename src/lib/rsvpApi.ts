@@ -109,17 +109,19 @@ export async function upsertSetting(key: string, value: unknown): Promise<RsvpAp
 // Demo data (used when VITE_RSVP_DEMO_MODE=true)
 // ---------------------------------------------------------------------------
 
-const demoRsvpStore: Record<
-  string,
-  { status: 'pending' | 'accepted' | 'declined'; partySize: number }
-> = {}
+import {
+  demoGuestCodes,
+  demoGetRsvp,
+  demoSubmitRsvp,
+  demoSetStatus,
+} from './demoStore'
 
 function demoLookup(code: string): InvitationLookup {
   const normalized = code.trim().toUpperCase()
-  const sample = demoCodes[normalized]
+  const sample = demoGuestCodes[normalized]
   if (!sample) return { found: false }
 
-  const stored = demoRsvpStore[normalized]
+  const stored = demoGetRsvp(normalized)
   const confirmationCode =
     stored?.status === 'accepted' ? `DEMO-${normalized}` : null
 
@@ -150,36 +152,30 @@ function demoLookup(code: string): InvitationLookup {
   }
 }
 
-export const demoCodes: Record<string, { guestName: string; familyName: string }> = {
-  ADATEST: { guestName: 'Ada', familyName: 'Kemi\u2019s Family' },
-  TUNTEST: { guestName: 'Tunde', familyName: 'Sole\u2019s Family' },
-  CHITEST: { guestName: 'Chioma', familyName: 'Friends & Colleagues' },
-}
+export { demoGuestCodes as demoCodes }
 
 export function demoSubmit(normalizedCode: string, partySize: number) {
-  demoRsvpStore[normalizedCode] = { status: 'pending', partySize }
+  demoSubmitRsvp(normalizedCode, partySize)
 }
 
 export function demoAccept(normalizedCode: string) {
-  const stored = demoRsvpStore[normalizedCode]
-  if (stored) stored.status = 'accepted'
+  demoSetStatus(normalizedCode, 'accepted')
 }
 
 export function demoDecline(normalizedCode: string) {
-  const stored = demoRsvpStore[normalizedCode]
-  if (stored) stored.status = 'declined'
+  demoSetStatus(normalizedCode, 'declined')
 }
 
 function demoConfirmation(code: string): ConfirmationResult {
   const normalized = code.trim().toUpperCase()
-  const stored = demoRsvpStore[normalized]
+  const stored = demoGetRsvp(normalized)
   if (!stored) return { found: false }
   return {
     found: true,
     status: stored.status,
-    guest_name: demoCodes[normalized]?.guestName ?? 'Guest',
+    guest_name: demoGuestCodes[normalized]?.guestName ?? 'Guest',
     party_size: stored.partySize,
-    family_name: demoCodes[normalized]?.familyName ?? 'Demo family',
+    family_name: demoGuestCodes[normalized]?.familyName ?? 'Demo family',
     confirmation_code:
       stored.status === 'accepted' ? `DEMO-${normalized}` : undefined,
   }
