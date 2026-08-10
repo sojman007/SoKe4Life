@@ -1,0 +1,251 @@
+.admin-narrow {
+  max-width: 34rem;
+}
+
+.admin-login {
+  padding: var(--space-md);
+}
+
+.admin__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.admin__header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.admin__section {
+  margin-top: var(--space-lg);
+}
+
+.admin__section h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.admin__hint {
+  color: var(--color-ink-soft);
+  font-size: 0.9rem;
+  margin-top: 0;
+}
+
+.admin__section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-sm);
+}
+
+.admin__filters {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.admin__filter {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #e5dcdc;
+  background: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin__filter:hover {
+  border-color: var(--color-rose);
+}
+
+.admin__filter.is-active {
+  background: var(--color-rose);
+  border-color: var(--color-rose);
+  color: var(--color-white);
+}
+
+.admin__empty {
+  color: var(--color-ink-soft);
+}
+
+/* Stats */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-sm);
+}
+
+.stat-card {
+  text-align: center;
+  padding: var(--space-md) var(--space-sm);
+}
+
+.stat-card__value {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  color: var(--color-rose-deep);
+  line-height: 1.1;
+}
+
+.stat-card__label {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+/* Family table */
+.family-table {
+  border: 1px solid #eee4e4;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.family-table__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-sm);
+  align-items: center;
+  padding: 0.7rem var(--space-sm);
+  border-bottom: 1px solid #eee4e4;
+}
+
+.family-table__row:last-child {
+  border-bottom: 0;
+}
+
+.family-table__head {
+  background: var(--color-cream);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.family-table__name {
+  font-weight: 500;
+}
+
+.family-table input {
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #e5dcdc;
+  border-radius: var(--radius);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.global-cap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  font-size: 0.9rem;
+}
+
+.global-cap label {
+  font-weight: 500;
+}
+
+.global-cap input {
+  width: 7rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #e5dcdc;
+  border-radius: var(--radius);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+/* RSVP list */
+.rsvp-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.rsvp-list__item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.rsvp-list__main {
+  flex: 1 1 22rem;
+}
+
+.rsvp-list__main h4 {
+  margin: 0.35rem 0 0.15rem;
+  font-size: 1.25rem;
+}
+
+.rsvp-list__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.rsvp-list__family {
+  font-size: 0.8rem;
+  color: var(--color-ink-soft);
+}
+
+.rsvp-list__meta {
+  margin: 0.2rem 0;
+  color: var(--color-ink-soft);
+  font-size: 0.85rem;
+}
+
+.rsvp-list__actions {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.badge--pending {
+  background: #fdf3dc;
+  color: #8a6a1c;
+}
+
+.badge--accepted {
+  background: #eaf6ec;
+  color: #2f6b41;
+}
+
+.badge--declined {
+  background: #fdecec;
+  color: #9a3c3c;
+}
+
+@media (max-width: 640px) {
+  .rsvp-list__actions {
+    width: 100%;
+  }
+
+  .rsvp-list__actions .btn {
+    flex: 1;
+    text-align: center;
+  }
+}

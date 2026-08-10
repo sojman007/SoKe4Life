@@ -9,6 +9,7 @@ import { TravelPage } from './pages/TravelPage'
 import { RegistryPage } from './pages/RegistryPage'
 import { RsvpPage } from './pages/RsvpPage'
 import { VerifyPage } from './pages/VerifyPage'
+import { AdminPage } from './pages/admin/AdminPage'
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="/registry" element={<RegistryPage />} />
         <Route path="/rsvp" element={<RsvpPage />} />
         <Route path="/verify/:code" element={<VerifyPage />} />
+        <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<HomePage />} />
       </Route>
     </Routes>
