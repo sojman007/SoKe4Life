@@ -7,7 +7,8 @@ import { PartyPage } from './pages/PartyPage'
 import { GalleryPage } from './pages/GalleryPage'
 import { TravelPage } from './pages/TravelPage'
 import { RegistryPage } from './pages/RegistryPage'
-import { PlaceholderPage } from './pages/PlaceholderPage'
+import { RsvpPage } from './pages/RsvpPage'
+import { VerifyPage } from './pages/VerifyPage'
 
 export default function App() {
   return (
@@ -20,7 +21,9 @@ export default function App() {
         <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/travel" element={<TravelPage />} />
         <Route path="/registry" element={<RegistryPage />} />
-        <Route path="/rsvp" element={<PlaceholderPage title="RSVP" />} />
+        <Route path="/rsvp" element={<RsvpPage />} />
+        <Route path="/verify/:code" element={<VerifyPage />} />
+        <Route path="*" element={<HomePage />} />
       </Route>
     </Routes>
   )

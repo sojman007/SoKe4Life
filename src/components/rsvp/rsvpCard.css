@@ -1,0 +1,93 @@
+.rsvp-form {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: var(--space-md);
+}
+
+.rsvp-form__notice {
+  background: var(--color-sage-light);
+  color: #4f6b45;
+  border: 1px solid #d4e2cd;
+  border-radius: var(--radius);
+  padding: var(--space-sm);
+  font-size: 0.9rem;
+}
+
+.rsvp-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+/* Accepted invitation card */
+.invitation-card {
+  max-width: 30rem;
+  margin: 0 auto;
+  text-align: center;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(201, 138, 155, 0.35);
+  background: var(--color-white);
+}
+
+.invitation-card__inner {
+  padding: var(--space-md);
+  background:
+    radial-gradient(ellipse at top, rgba(201, 138, 155, 0.18), transparent 70%),
+    var(--color-blush-light);
+}
+
+.invitation-card__eyebrow {
+  font-family: var(--font-script);
+  font-size: 1.9rem;
+  color: var(--color-rose-deep);
+}
+
+.invitation-card__names {
+  font-size: 2rem;
+  margin: var(--space-sm) 0 0.25rem;
+}
+
+.invitation-card__meta {
+  color: var(--color-ink-soft);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.invitation-card__guest-name {
+  font-weight: 500;
+  margin: var(--space-sm) 0 0;
+}
+
+.invitation-card__qr {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.invitation-card__qr p {
+  color: var(--color-ink-soft);
+  font-size: 0.85rem;
+  max-width: 22rem;
+  margin: 0;
+}
+
+.invitation-card__code {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--color-rose-deep);
+  background: var(--color-blush);
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+}
+
+@media (max-width: 640px) {
+  .rsvp-form__row {
+    grid-template-columns: 1fr;
+  }
+}

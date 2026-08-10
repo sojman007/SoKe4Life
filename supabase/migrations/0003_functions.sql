@@ -246,6 +246,38 @@ begin
 end;
 $$;
 
+-- Verifies a confirmation code at the door; returns guest and party details.
+create or replace function public.get_rsvp_by_confirmation(p_code text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_rsvp public.rsvps;
+  v_family public.families;
+  v_invitation public.invitations;
+begin
+  select * into v_rsvp from public.rsvps
+  where confirmation_code = upper(trim(p_code));
+  if not found then
+    return jsonb_build_object('found', false);
+  end if;
+
+  select * into v_invitation from public.invitations where id = v_rsvp.invitation_id;
+  select * into v_family from public.families where id = v_invitation.family_id;
+
+  return jsonb_build_object(
+    'found', true,
+    'status', v_rsvp.status,
+    'guest_name', v_rsvp.guest_name,
+    'party_size', v_rsvp.party_size,
+    'family_name', v_family.name,
+    'confirmation_code', v_rsvp.confirmation_code
+  );
+end;
+$$;
+
 -- Upserts a global setting (config-driven guest cap, etc.)
 create or replace function public.upsert_setting(p_key text, p_value jsonb)
 returns jsonb
@@ -264,6 +296,9 @@ $$;
 -- Grants
 revoke all on function public.get_invitation_by_code(text) from public;
 grant execute on function public.get_invitation_by_code(text) to anon, authenticated;
+
+revoke all on function public.get_rsvp_by_confirmation(text) from public;
+grant execute on function public.get_rsvp_by_confirmation(text) to anon, authenticated;
 
 revoke all on function public.submit_rsvp(uuid, text, text, text, integer, jsonb, text) from public;
 grant execute on function public.submit_rsvp(uuid, text, text, text, integer, jsonb, text) to anon, authenticated;
