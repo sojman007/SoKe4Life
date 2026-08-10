@@ -1,6 +1,12 @@
 import { Route, Routes } from 'react-router-dom'
 import { Layout } from './components/layout/Layout'
 import { HomePage } from './pages/HomePage'
+import { StoryPage } from './pages/StoryPage'
+import { EventsPage } from './pages/EventsPage'
+import { PartyPage } from './pages/PartyPage'
+import { GalleryPage } from './pages/GalleryPage'
+import { TravelPage } from './pages/TravelPage'
+import { RegistryPage } from './pages/RegistryPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
 
 export default function App() {
@@ -8,12 +14,12 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
-        <Route path="/our-story" element={<PlaceholderPage title="Our Story" />} />
-        <Route path="/events" element={<PlaceholderPage title="Events" />} />
-        <Route path="/wedding-party" element={<PlaceholderPage title="Wedding Party" />} />
-        <Route path="/gallery" element={<PlaceholderPage title="Gallery" />} />
-        <Route path="/travel" element={<PlaceholderPage title="Travel" />} />
-        <Route path="/registry" element={<PlaceholderPage title="Registry" />} />
+        <Route path="/our-story" element={<StoryPage />} />
+        <Route path="/events" element={<EventsPage />} />
+        <Route path="/wedding-party" element={<PartyPage />} />
+        <Route path="/gallery" element={<GalleryPage />} />
+        <Route path="/travel" element={<TravelPage />} />
+        <Route path="/registry" element={<RegistryPage />} />
         <Route path="/rsvp" element={<PlaceholderPage title="RSVP" />} />
       </Route>
     </Routes>
